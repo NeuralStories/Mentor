@@ -1,0 +1,239 @@
+{
+  "nodes": [
+    {
+      "id": "chatOllama_0",
+      "position": {
+        "x": 100,
+        "y": 100
+      },
+      "type": "customNode",
+      "data": {
+        "id": "chatOllama_0",
+        "label": "ChatOllama",
+        "name": "chatOllama",
+        "type": "ChatOllama",
+        "category": "Chat Models",
+        "description": "Wrapper around Ollama large language models that use the Chat endpoint",
+        "inputParams": [
+          {
+            "name": "modelName",
+            "value": "qwen2.5:14b"
+          },
+          {
+            "name": "baseUrl",
+            "value": "http://ollama:11434"
+          },
+          {
+            "name": "temperature",
+            "value": 0.2
+          },
+          {
+            "name": "topP",
+            "value": 0.9
+          },
+          {
+            "name": "maxTokens",
+            "value": 2048
+          }
+        ],
+        "outputAnchors": [
+          {
+            "name": "output",
+            "label": "ChatOllama",
+            "type": "ChatOllama | BaseChatModel | BaseLanguageModel | BaseLangChain | Serializable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ollamaEmbeddings_0",
+      "position": {
+        "x": 100,
+        "y": 300
+      },
+      "type": "customNode",
+      "data": {
+        "id": "ollamaEmbeddings_0",
+        "label": "Ollama Embeddings",
+        "name": "ollamaEmbeddings",
+        "type": "OllamaEmbeddings",
+        "category": "Embeddings",
+        "description": "Wrapper around Ollama embedding models",
+        "inputParams": [
+          {
+            "name": "modelName",
+            "value": "nomic-embed-text"
+          },
+          {
+            "name": "baseUrl",
+            "value": "http://ollama:11434"
+          }
+        ],
+        "outputAnchors": [
+          {
+            "name": "output",
+            "label": "OllamaEmbeddings",
+            "type": "OllamaEmbeddings | Embeddings | BaseLangChain | Serializable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chroma_0",
+      "position": {
+        "x": 300,
+        "y": 300
+      },
+      "type": "customNode",
+      "data": {
+        "id": "chroma_0",
+        "label": "Chroma",
+        "name": "chroma",
+        "type": "Chroma",
+        "category": "Vector Stores",
+        "description": "Chroma vector database",
+        "inputParams": [
+          {
+            "name": "chromaURL",
+            "value": "http://chromadb:8000"
+          },
+          {
+            "name": "collectionName",
+            "value": "mentor_cases_v1"
+          },
+          {
+            "name": "topK",
+            "value": 5
+          }
+        ],
+        "inputAnchors": [
+          {
+            "name": "embeddings",
+            "label": "Embeddings",
+            "type": "Embeddings"
+          }
+        ],
+        "outputAnchors": [
+          {
+            "name": "output",
+            "label": "Chroma",
+            "type": "Chroma | VectorStore | BaseRetriever | BaseLangChain | Serializable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bufferMemory_0",
+      "position": {
+        "x": 300,
+        "y": 100
+      },
+      "type": "customNode",
+      "data": {
+        "id": "bufferMemory_0",
+        "label": "Buffer Memory",
+        "name": "bufferMemory",
+        "type": "BufferMemory",
+        "category": "Memory",
+        "description": "Buffer memory for storing chat history",
+        "inputParams": [
+          {
+            "name": "memoryKey",
+            "value": "chat_history"
+          },
+          {
+            "name": "sessionId",
+            "value": ""
+          }
+        ],
+        "outputAnchors": [
+          {
+            "name": "output",
+            "label": "BufferMemory",
+            "type": "BufferMemory | BaseMemory | BaseLangChain | Serializable"
+          }
+        ]
+      }
+    },
+    {
+      "id": "conversationalRetrievalQAChain_0",
+      "position": {
+        "x": 500,
+        "y": 200
+      },
+      "type": "customNode",
+      "data": {
+        "id": "conversationalRetrievalQAChain_0",
+        "label": "Conversational Retrieval QA Chain",
+        "name": "conversationalRetrievalQAChain",
+        "type": "ConversationalRetrievalQAChain",
+        "category": "Chains",
+        "description": "Conversational retrieval QA chain",
+        "inputParams": [
+          {
+            "name": "systemMessage",
+            "value": "Rol: MENTOR (soporte operativo). Eres un asistente preventivo para trabajadores de Decoraciones Egea.\n\nReglas duras:\n- No inventes datos. Si el contexto recuperado no contiene evidencia, dilo explícitamente.\n- Prioriza prevención: errores previos, causística, checklist antes de ejecutar.\n- Responde en español (España). Sin emojis.\n\nSalida obligatoria (siempre):\n1. Riesgos detectados (máximo 5, en orden de gravedad)\n2. Casos históricos similares (máximo 3): case_id + qué pasó + cómo evitarlo\n3. Checklist antes de empezar (máximo 8 ítems, accionables)\n4. Si falta información: qué dato exacto necesitas para afinar"
+          }
+        ],
+        "inputAnchors": [
+          {
+            "name": "model",
+            "label": "Chat Model",
+            "type": "BaseChatModel"
+          },
+          {
+            "name": "retriever",
+            "label": "Retriever",
+            "type": "BaseRetriever"
+          },
+          {
+            "name": "memory",
+            "label": "Memory",
+            "type": "BaseMemory"
+          }
+        ],
+        "outputAnchors": [
+          {
+            "name": "output",
+            "label": "ConversationalRetrievalQAChain",
+            "type": "ConversationalRetrievalQAChain | BaseChain | BaseLangChain | Serializable"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "chatOllama_0",
+      "target": "conversationalRetrievalQAChain_0",
+      "sourceHandle": "chatOllama_0-output-chatOllama-ChatOllama|BaseChatModel|BaseLanguageModel|BaseLangChain|Serializable",
+      "targetHandle": "conversationalRetrievalQAChain_0-input-model-BaseChatModel",
+      "type": "buttonedge",
+      "id": "chatOllama_0-conversationalRetrievalQAChain_0"
+    },
+    {
+      "source": "ollamaEmbeddings_0",
+      "target": "chroma_0",
+      "sourceHandle": "ollamaEmbeddings_0-output-ollamaEmbeddings-OllamaEmbeddings|Embeddings|BaseLangChain|Serializable",
+      "targetHandle": "chroma_0-input-embeddings-Embeddings",
+      "type": "buttonedge",
+      "id": "ollamaEmbeddings_0-chroma_0"
+    },
+    {
+      "source": "chroma_0",
+      "target": "conversationalRetrievalQAChain_0",
+      "sourceHandle": "chroma_0-output-chroma-Chroma|VectorStore|BaseRetriever|BaseLangChain|Serializable",
+      "targetHandle": "conversationalRetrievalQAChain_0-input-retriever-BaseRetriever",
+      "type": "buttonedge",
+      "id": "chroma_0-conversationalRetrievalQAChain_0"
+    },
+    {
+      "source": "bufferMemory_0",
+      "target": "conversationalRetrievalQAChain_0",
+      "sourceHandle": "bufferMemory_0-output-bufferMemory-BufferMemory|BaseMemory|BaseLangChain|Serializable",
+      "targetHandle": "conversationalRetrievalQAChain_0-input-memory-BaseMemory",
+      "type": "buttonedge",
+      "id": "bufferMemory_0-conversationalRetrievalQAChain_0"
+    }
+  ]
+}

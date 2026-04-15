@@ -1,0 +1,4 @@
+mentor-mvp/.env
+mentor-mvp/logs/
+mentor-mvp/chroma/data/
+*.log

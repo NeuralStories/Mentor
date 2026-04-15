@@ -1,0 +1,12 @@
+{
+  "name": "MENTOR",
+  "type": "CHATFLOW",
+  "deployed": false,
+  "isPublic": false,
+  "category": "mentor;operations;rag",
+  "flowData": "{\"nodes\":[],\"edges\":[],\"viewport\":{\"x\":0,\"y\":0,\"zoom\":1}}",
+  "chatbotConfig": "{}",
+  "apiConfig": "{}",
+  "analytic": "{}",
+  "speechToText": "{}"
+}

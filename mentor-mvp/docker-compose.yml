@@ -1,0 +1,92 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: mentor-ollama
+    restart: unless-stopped
+    ports:
+      - "12345:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+      - ./ollama/scripts:/ollama/scripts:ro
+    env_file:
+      - .env
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_NUM_PARALLEL: 2
+      OLLAMA_MAX_LOADED_MODELS: 3
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    entrypoint: ["/bin/sh", "-c", "/ollama/scripts/init.sh"]
+    networks:
+      - mentor-network
+
+  chromadb:
+    image: chromadb/chroma:1.5.3
+    container_name: mentor-chromadb
+    restart: unless-stopped
+    ports:
+      - "12346:8000"
+    volumes:
+      - ./chroma/data:/data
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "echo", "ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - mentor-network
+
+  flowise:
+    image: flowiseai/flowise:3.1.1
+    container_name: mentor-flowise
+    restart: unless-stopped
+    ports:
+      - "12347:3000"
+    volumes:
+      - flowise_data:/root/.flowise
+      - ./flowise/config/flowise-config.json:/app/config.json:ro
+    env_file:
+      - .env
+    environment:
+      PORT: 3000
+      FLOWISE_USERNAME: ${FLOWISE_USERNAME}
+      FLOWISE_PASSWORD: ${FLOWISE_PASSWORD}
+      FLOWISE_SECRETKEY_OVERWRITE: ${FLOWISE_SECRET_KEY}
+      DEBUG: ${DEBUG}
+      LOG_LEVEL: ${LOG_LEVEL}
+      TOOL_FUNCTION_BUILTIN_DEP: crypto,fs/promises
+      TOOL_FUNCTION_EXTERNAL_DEP: ""
+      HTTP_SECURITY_CHECK: ${HTTP_SECURITY_CHECK}
+      PATH_TRAVERSAL_SAFETY: ${PATH_TRAVERSAL_SAFETY}
+      FLOWISE_DISABLE_CUSTOM_MCP: ${FLOWISE_DISABLE_CUSTOM_MCP}
+      FLOWISE_DISABLE_WEB_SCRAPING: ${FLOWISE_DISABLE_WEB_SCRAPING}
+      FLOWISE_DISABLE_FILE_UPLOADS: ${FLOWISE_DISABLE_FILE_UPLOADS}
+    depends_on:
+      ollama:
+        condition: service_healthy
+      chromadb:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c", "sleep 15 && /usr/local/bin/flowise start"]
+    networks:
+      - mentor-network
+
+volumes:
+  ollama_data:
+    driver: local
+    name: mentor-mvp_ollama_data
+  flowise_data:
+    driver: local
+    name: mentor-mvp_flowise_data
+
+networks:
+  mentor-network:
+    driver: bridge
+    name: mentor-network
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24

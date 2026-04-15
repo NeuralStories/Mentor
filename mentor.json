@@ -1,0 +1,109 @@
+{
+  "nodes": [
+    {
+      "id": "chatTrigger_0",
+      "type": "chatTrigger",
+      "data": {
+        "name": "chatTrigger",
+        "label": "Chat Trigger",
+        "version": 1,
+        "inputParams": [],
+        "inputAnchors": [],
+        "outputAnchors": [
+          {
+            "name": "output",
+            "label": "Chat Trigger",
+            "type": "options"
+          }
+        ]
+      },
+      "position": {
+        "x": 0,
+        "y": 100
+      },
+      "dragHandle": ".custom-drag-handle"
+    },
+    {
+      "id": "promptTemplate_0",
+      "type": "promptTemplate",
+      "data": {
+        "name": "promptTemplate",
+        "label": "Prompt Template",
+        "version": 1,
+        "inputParams": [
+          {
+            "name": "template",
+            "value": "You are MENTO, an educational AI mentor for EGE preparation. Help the user learn effectively by providing clear explanations, examples, and practice questions. {question}"
+          },
+          {
+            "name": "variables",
+            "value": ["question"]
+          }
+        ],
+        "inputAnchors": [],
+        "outputAnchors": [
+          {
+            "name": "output",
+            "label": "Prompt Template",
+            "type": "PromptTemplate"
+          }
+        ]
+      },
+      "position": {
+        "x": 150,
+        "y": 100
+      },
+      "dragHandle": ".custom-drag-handle"
+    },
+    {
+      "id": "chatOpenAI_0",
+      "type": "chatOpenAI",
+      "data": {
+        "name": "chatOpenAI",
+        "label": "ChatOpenAI",
+        "version": 3,
+        "inputParams": [
+          {
+            "name": "modelName",
+            "value": "gpt-3.5-turbo"
+          },
+          {
+            "name": "temperature",
+            "value": 0.7
+          },
+          {
+            "name": "openAIApiKey",
+            "value": ""
+          }
+        ],
+        "inputAnchors": [],
+        "outputAnchors": [
+          {
+            "name": "output",
+            "label": "ChatOpenAI",
+            "type": "ChatOpenAI"
+          }
+        ]
+      },
+      "position": {
+        "x": 400,
+        "y": 100
+      },
+      "dragHandle": ".custom-drag-handle"
+    }
+  ],
+  "edges": [
+    {
+      "source": "chatTrigger_0",
+      "target": "promptTemplate_0",
+      "sourceHandle": "chatTrigger_0-output-chatTrigger-options",
+      "targetHandle": "promptTemplate_0-input-variables-Record<string, unknown>"
+    },
+    {
+      "source": "promptTemplate_0",
+      "target": "chatOpenAI_0",
+      "sourceHandle": "promptTemplate_0-output-promptTemplate-PromptTemplate",
+      "targetHandle": "chatOpenAI_0-input-promptValues-PromptValues"
+    }
+  ]
+}
